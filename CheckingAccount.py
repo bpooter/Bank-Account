@@ -1,7 +1,6 @@
 from BankAccount import BankAccount
+from typing import override
 import random
-
-
 
 class CheckingAccount(BankAccount):
 
@@ -42,10 +41,15 @@ class CheckingAccount(BankAccount):
         else:
             print(f'Transfer limit reached for {self.customer_name}\nTry again tomorrow\n')
 
+    # set the daily transfer limit
     def set_daily_transfer_limit(self, amount):
         self.daily_transfer_limit = amount
 
-
-
+    # return the routing number
     def get_routing_number(self):
         return self._routing_number
+
+    # overridden function that provides additional details of child class
+    @override
+    def print_customer_information_including_bank_title(self):
+        return super().print_customer_information_including_bank_title() + f'\nAccount Type: Savings\nAccount Routing Number: {self._routing_number}\nDaily transfer limit: ${self.daily_transfer_limit:.2f}\nAmount transferred today: ${self._transferred_today:.2f}\n'

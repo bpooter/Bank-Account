@@ -32,7 +32,7 @@ class BankAccount:
         return False
 
     def print_customer_information_including_bank_title(self):
-        print(f'Customer Name: {self.customer_name} \nBalance: ${self.current_balance:,.2f}\nRequired Minimum Balance: ${self.minimum_balance:,.2f}\nBank Name: {self.bankName}\n')
+        return f'Customer Name: {self.customer_name} \nBalance: ${self.current_balance:,.2f}\nRequired Minimum Balance: ${self.minimum_balance:,.2f}\nBank Name: {self.bankName}\nAccount Number: {self.__account_number}'
 
     def get_account_number(self):
         return self.__account_number
