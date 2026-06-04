@@ -18,10 +18,13 @@ class BankAccount:
 
         if projected_balance < self.minimum_balance:
             print(f'Not enough money in the bank to withdraw: ${amount:,.2f}\nYou would have ${projected_balance:,.2f} left which is below minimum balance of ${self.minimum_balance:,.2f} that is required.\n')
+
         elif projected_balance > self.minimum_balance:
             self.current_balance -= amount
+            return True
         else:
             print("Not enough money in the bank to withdraw that amount.\n")
+        return False
 
     def print_customer_information_including_bank_title(self):
         print(f'Customer Name: {self.customer_name} \nBalance: ${self.current_balance:,.2f}\nRequired Minimum Balance: ${self.minimum_balance:,.2f}\nBank Name: {self.bankName}\n')
