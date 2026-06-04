@@ -14,10 +14,6 @@ class CheckingAccount(BankAccount):
         # call super constructor to set values
         super().__init__(customer_name, current_balance, minimum_balance)
 
-        # private account number variable using 9 digit random number
-        self.__account_number = random.randint(100000000, 999999999)
-
-
         # protected routing randomly generated 8 digit number and transferred_today variables
         self._routing_number = random.randint(10000000, 99999999)
         self._transferred_today = 0
@@ -49,8 +45,7 @@ class CheckingAccount(BankAccount):
     def set_daily_transfer_limit(self, amount):
         self.daily_transfer_limit = amount
 
-    def get_account_number(self):
-        return self.__account_number
+
 
     def get_routing_number(self):
         return self._routing_number

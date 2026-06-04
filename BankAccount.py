@@ -1,9 +1,14 @@
+import random
+
 class BankAccount:
     bankName = "Money Mart Bank"
     def __init__(self, customer_name, current_balance, minimum_balance):
         self.customer_name = customer_name
         self.current_balance = current_balance
         self.minimum_balance = minimum_balance
+
+        # private account number variable
+        self.__account_number = random.randint(100000000, 999999999)
 
     def deposit(self, amount):
         if amount <=0:
@@ -29,6 +34,8 @@ class BankAccount:
     def print_customer_information_including_bank_title(self):
         print(f'Customer Name: {self.customer_name} \nBalance: ${self.current_balance:,.2f}\nRequired Minimum Balance: ${self.minimum_balance:,.2f}\nBank Name: {self.bankName}\n')
 
+    def get_account_number(self):
+        return self.__account_number
 
     # unused getter and setter functions
     def set_current_balance(self, amount):

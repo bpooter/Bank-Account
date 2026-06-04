@@ -24,7 +24,7 @@ def main():
     try:
         print(account_3.__account_number)
     except AttributeError as e:
-        print(f'{e}\n')
+        print(f'\nPrint of caught error: {e}\n')
 
     # successful print of account number
     print(f'Account number for {account_3.customer_name}: {account_3.get_account_number()}\n')
